@@ -1,0 +1,944 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jamal Fahadh Mohamed | Information Management & Data Systems Specialist</title>
+    
+    <!-- Premium Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --primary: #004B87; /* DRC Blue / Humanitarian Blue */
+            --primary-glow: rgba(0, 75, 135, 0.15);
+            --secondary: #D97706; /* Operational Warning/Accent Orange */
+            --secondary-glow: rgba(217, 119, 6, 0.2);
+            --dark-bg: #0b0f19;
+            --card-bg: #141b2d;
+            --card-border: rgba(255, 255, 255, 0.05);
+            --text-main: #f8fafc;
+            --text-muted: #94a3b8;
+            --font-display: 'Space Grotesk', sans-serif;
+            --font-body: 'Plus Jakarta Sans', sans-serif;
+            --transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: var(--dark-bg);
+            color: var(--text-main);
+            font-family: var(--font-body);
+            line-height: 1.7;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* Hero Header Section */
+        header {
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 80px 24px;
+            background: radial-gradient(circle at top right, var(--primary-glow), transparent 40%),
+                        radial-gradient(circle at bottom left, var(--secondary-glow), transparent 40%),
+                        linear-gradient(rgba(11, 15, 25, 0.85), rgba(11, 15, 25, 0.99)), 
+                        url("banner.jpg") center/cover no-repeat;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero {
+            max-width: 900px;
+            z-index: 2;
+        }
+
+        .profile-wrapper {
+            position: relative;
+            display: inline-block;
+            margin-bottom: 30px;
+        }
+
+        .profile {
+            width: 170px;
+            height: 170px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 4px solid var(--primary);
+            box-shadow: 0 20px 40px rgba(0, 75, 135, 0.25);
+            transition: var(--transition);
+        }
+
+        .profile-wrapper:hover .profile {
+            transform: scale(1.03) rotate(2deg);
+            border-color: var(--secondary);
+        }
+
+        .status-badge {
+            position: absolute;
+            bottom: 10px;
+            right: 5px;
+            background: var(--primary);
+            color: white;
+            font-size: 11px;
+            font-weight: 700;
+            padding: 4px 12px;
+            border-radius: 20px;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.5);
+            border: 2px solid var(--dark-bg);
+        }
+
+        .hero h1 {
+            font-family: var(--font-display);
+            font-size: 3.5rem;
+            font-weight: 700;
+            margin-bottom: 15px;
+            letter-spacing: -0.03em;
+            line-height: 1.1;
+        }
+
+        .hero-title {
+            background: linear-gradient(135deg, #ffffff 40%, #bfdbfe 70%, var(--primary) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero h2 {
+            font-family: var(--font-display);
+            color: var(--text-main);
+            margin-bottom: 30px;
+            font-weight: 500;
+            font-size: 1.5rem;
+            letter-spacing: 0.03em;
+            text-transform: uppercase;
+        }
+
+        .hero p {
+            color: var(--text-muted);
+            font-size: 1.2rem;
+            line-height: 1.8;
+            max-width: 780px;
+            margin: 0 auto 40px auto;
+        }
+
+        /* Control Buttons */
+        .buttons {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 16px 36px;
+            text-decoration: none;
+            border-radius: 10px;
+            font-weight: 700;
+            font-size: 0.95rem;
+            transition: var(--transition);
+            cursor: pointer;
+            letter-spacing: 0.02em;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--primary), #0062b0);
+            color: white;
+            box-shadow: 0 10px 25px rgba(0, 75, 135, 0.3);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 30px rgba(0, 75, 135, 0.45);
+        }
+
+        .btn-outline {
+            border: 2px solid #1e293b;
+            background: rgba(255, 255, 255, 0.02);
+            color: white;
+        }
+
+        .btn-outline:hover {
+            background: white;
+            color: var(--dark-bg);
+            border-color: white;
+            transform: translateY(-3px);
+        }
+
+        /* Layout Grid Frameworks */
+        section {
+            padding: 110px 10%;
+            position: relative;
+        }
+
+        .section-title {
+            font-family: var(--font-display);
+            text-align: center;
+            font-size: 2.6rem;
+            font-weight: 700;
+            margin-bottom: 70px;
+            letter-spacing: -0.01em;
+        }
+
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 60px;
+            height: 4px;
+            background: linear-gradient(to right, var(--primary), var(--secondary));
+            margin: 20px auto 0 auto;
+            border-radius: 4px;
+        }
+
+        .grid-2 {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+        }
+
+        .grid-3 {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .card {
+            background: var(--card-bg);
+            padding: 40px;
+            border-radius: 16px;
+            border: 1px solid var(--card-border);
+            transition: var(--transition);
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            border-color: rgba(255, 255, 255, 0.1);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+        }
+
+        .card h3 {
+            font-family: var(--font-display);
+            color: var(--secondary);
+            margin-bottom: 20px;
+            font-size: 1.4rem;
+        }
+
+        .info-label {
+            color: var(--text-muted);
+            font-weight: 600;
+            width: 150px;
+            display: inline-block;
+        }
+
+        .benefit-card {
+            background: var(--card-bg);
+            padding: 35px;
+            border-radius: 16px;
+            border: 1px solid var(--card-border);
+            border-top: 4px solid var(--primary);
+            transition: var(--transition);
+        }
+
+        .benefit-card:hover {
+            transform: translateY(-5px);
+            border-top-color: var(--secondary);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.25);
+        }
+
+        .benefit-card h3 {
+            font-family: var(--font-display);
+            margin-bottom: 15px;
+            font-size: 1.3rem;
+            color: var(--text-main);
+        }
+
+        .benefit-card p {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+            line-height: 1.7;
+        }
+
+        /* Skills Progress Framework */
+        .skill-bar {
+            background: var(--card-bg);
+            padding: 30px;
+            border-radius: 16px;
+            border: 1px solid var(--card-border);
+        }
+
+        .skill-info {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-weight: 700;
+            margin-bottom: 12px;
+        }
+
+        .skill-title {
+            color: var(--text-main);
+            font-family: var(--font-display);
+            font-size: 1.05rem;
+        }
+
+        .skill-pct {
+            color: var(--secondary);
+            font-size: 1.1rem;
+        }
+
+        .progress {
+            height: 8px;
+            background: #1e293b;
+            border-radius: 6px;
+            overflow: hidden;
+        }
+
+        .fill {
+            height: 100%;
+            border-radius: 6px;
+            background: linear-gradient(to right, var(--primary), var(--secondary));
+        }
+
+        /* Professional Experience Timeline */
+        .timeline {
+            display: grid;
+            gap: 35px;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .timeline-item {
+            background: var(--card-bg);
+            padding: 40px;
+            border-left: 4px solid var(--primary);
+            border-radius: 0 16px 16px 0;
+            border-top: 1px solid var(--card-border);
+            border-right: 1px solid var(--card-border);
+            border-bottom: 1px solid var(--card-border);
+            transition: var(--transition);
+        }
+
+        .timeline-item:hover {
+            border-left-color: var(--secondary);
+            transform: translateX(5px);
+        }
+
+        .timeline-item h3 {
+            font-family: var(--font-display);
+            font-size: 1.5rem;
+            color: var(--text-main);
+            margin-bottom: 6px;
+        }
+
+        .company {
+            color: var(--secondary);
+            font-weight: 600;
+            margin-bottom: 6px;
+            font-size: 1.05rem;
+        }
+
+        .date {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            margin-bottom: 22px;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        .timeline-item ul {
+            padding-left: 20px;
+            color: var(--text-muted);
+        }
+
+        .timeline-item li {
+            margin-bottom: 12px;
+            font-size: 0.98rem;
+        }
+
+        /* Portfolio Media Showcase */
+        .portfolio-filters {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-bottom: 50px;
+            flex-wrap: wrap;
+        }
+
+        .filter-btn {
+            background: var(--card-bg);
+            color: var(--text-muted);
+            border: 1px solid var(--card-border);
+            padding: 10px 28px;
+            border-radius: 30px;
+            cursor: pointer;
+            font-weight: 600;
+            font-family: var(--font-body);
+            transition: var(--transition);
+        }
+
+        .filter-btn.active, .filter-btn:hover {
+            background: var(--primary);
+            color: white;
+            border-color: var(--primary);
+            box-shadow: 0 8px 20px rgba(0, 75, 135, 0.3);
+        }
+
+        .portfolio-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+            gap: 35px;
+        }
+
+        .project {
+            background: var(--card-bg);
+            border-radius: 16px;
+            overflow: hidden;
+            transition: var(--transition);
+            border: 1px solid var(--card-border);
+        }
+
+        .project:hover {
+            transform: translateY(-8px);
+            border-color: rgba(255, 255, 255, 0.1);
+            box-shadow: 0 25px 50px rgba(0,0,0,0.4);
+        }
+
+        .project img {
+            width: 100%;
+            height: 240px;
+            object-fit: cover;
+            border-bottom: 1px solid var(--card-border);
+        }
+
+        .project-content {
+            padding: 30px;
+        }
+
+        .project-content h3 {
+            font-family: var(--font-display);
+            font-size: 1.35rem;
+            margin-bottom: 10px;
+            color: var(--text-main);
+        }
+
+        .project-content p {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+            line-height: 1.6;
+        }
+
+        .tag {
+            display: inline-block;
+            margin-top: 22px;
+            background: rgba(0, 75, 135, 0.15);
+            color: #93c5fd;
+            padding: 6px 16px;
+            border-radius: 8px;
+            font-size: 11px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.03em;
+        }
+
+        /* FAQ Dropdowns */
+        .faq-container {
+            max-width: 850px;
+            margin: 0 auto;
+            display: grid;
+            gap: 20px;
+        }
+
+        .faq-item {
+            background: var(--card-bg);
+            border-radius: 12px;
+            overflow: hidden;
+            border: 1px solid var(--card-border);
+            transition: var(--transition);
+        }
+
+        .faq-question {
+            padding: 24px 30px;
+            font-family: var(--font-display);
+            font-size: 1.15rem;
+            font-weight: 600;
+            color: var(--text-main);
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            user-select: none;
+        }
+
+        .faq-question:hover {
+            background: rgba(255, 255, 255, 0.02);
+        }
+
+        .faq-answer {
+            padding: 0 30px;
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.35s ease, padding 0.35s ease;
+            color: var(--text-muted);
+            font-size: 0.98rem;
+            line-height: 1.8;
+        }
+
+        .faq-indicator {
+            color: var(--secondary);
+            font-size: 1.4rem;
+            font-weight: 500;
+            transition: var(--transition);
+        }
+
+        /* Contact & Forms Architecture */
+        .contact-wrapper {
+            display: grid;
+            grid-template-columns: 1fr 1.1fr;
+            gap: 50px;
+            align-items: start;
+        }
+
+        .form-card {
+            background: var(--card-bg);
+            padding: 45px;
+            border-radius: 20px;
+            border: 1px solid var(--card-border);
+            box-shadow: 0 30px 60px rgba(0,0,0,0.2);
+        }
+
+        .form-group {
+            margin-bottom: 24px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 10px;
+            color: var(--text-main);
+            font-size: 0.9rem;
+            font-weight: 600;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 14px 18px;
+            background: var(--dark-bg);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 10px;
+            color: var(--text-main);
+            font-size: 0.95rem;
+            font-family: var(--font-body);
+            transition: var(--transition);
+        }
+
+        .form-control:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 4px var(--primary-glow);
+        }
+
+        textarea.form-control {
+            resize: vertical;
+            min-height: 140px;
+        }
+
+        .ref-card {
+            background: var(--card-bg);
+            padding: 35px;
+            border-radius: 16px;
+            text-align: center;
+            border: 1px solid var(--card-border);
+            transition: var(--transition);
+        }
+
+        .ref-card:hover {
+            border-color: var(--secondary);
+            transform: translateY(-3px);
+        }
+
+        .ref-card h4 {
+            font-family: var(--font-display);
+            font-size: 1.3rem;
+            color: var(--text-main);
+            margin-bottom: 6px;
+        }
+
+        .ref-card p {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+        }
+
+        .contact-details-side p {
+            font-size: 1.15rem;
+            margin-bottom: 25px;
+            display: flex;
+            align-items: center;
+        }
+
+        .contact-label {
+            color: var(--text-muted);
+            margin-right: 12px;
+            font-weight: 500;
+            font-size: 0.95rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            width: 110px;
+            display: inline-block;
+        }
+
+        footer {
+            text-align: center;
+            padding: 40px;
+            border-top: 1px solid var(--card-border);
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            letter-spacing: 0.02em;
+        }
+
+        @media (max-width: 992px) {
+            .contact-wrapper { grid-template-columns: 1fr; gap: 50px; }
+            section { padding: 80px 6%; }
+        }
+
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 2.6rem; }
+            .hero h2 { font-size: 1.2rem; }
+            .grid-2, .grid-3 { grid-template-columns: 1fr; gap: 35px; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- HERO SECTION -->
+    <header>
+        <div class="hero">
+            <div class="profile-wrapper">
+                <img src="profile.jpg" alt="Jamal Fahadh Mohamed" class="profile">
+                <div class="status-badge">Available for Mogadishu</div>
+            </div>
+            <h1><span class="hero-title">Jamal Fahadh Mohamed</span></h1>
+            <h2>Information Management & Data Systems Specialist</h2>
+            <p>
+                Combining an advanced technical background in Information Technology with over 7 years of data systems engineering, database maintenance, and digital application development. Specializing in data validation rules, KoboToolbox tool configuration, database cleaning/deduplication, and end-user technical capacity building.
+            </p>
+            <div class="buttons">
+                <a href="cv.pdf" download="Jamal_Fahadh_IM_CV.pdf" class="btn btn-primary">Download Technical CV</a>
+                <a href="#portfolio" class="btn btn-outline">View Data Analytics & Systems Hub</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- PROFESSIONAL PROFILE SECTION -->
+    <section id="about">
+        <h2 class="section-title">Professional Profile</h2>
+        <div class="grid-2">
+            <div class="card">
+                <h3>Engineering Quality Humanitarian Data Pipelines</h3>
+                <p>
+                    Leveraging a solid background in Business Information Technology, I specialize in the architecture, deployment, and auditing of programmatic databases. My experience encompasses configuring secure digital data collection platforms, managing data deduplication checks, and providing systemic end-user support. I convert unstructured, large datasets into secure, verified data loops to enable clear operational decision-making.
+                </p>
+            </div>
+            <div class="card">
+                <h3>Contact & Coordinates</h3>
+                <p style="margin-bottom: 16px;"><span class="contact-label">Location:</span> Hargeisa / Mogadishu Ready</p>
+                <p style="margin-bottom: 16px;"><span class="contact-label">Mobile:</span> +252 63 6710907</p>
+                <p style="margin-bottom: 16px;"><span class="contact-label">Email:</span> teacherfahadh@gmail.com</p>
+                <p><span class="contact-label">Data Hub:</span> teacherfahadh-ai.github.io/Coach/</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- CORE COMPETENCY MAPPING TO ROLE -->
+    <section id="responsibilities" style="background: rgba(255,255,255,0.01);">
+        <h2 class="section-title">Core Capabilities & Value Delivered</h2>
+        <div class="grid-3">
+            <div class="benefit-card">
+                <h3 style="color: var(--primary);">1. Digital Tool Architecture</h3>
+                <p>Expertise in creating, testing, and keeping up digital forms in KoboToolbox using XLSForms, advanced skip logic, math constraints, and strong field validation parameters.</p>
+            </div>
+            <div class="benefit-card">
+                <h3 style="color: var(--primary);">2. Dataset Quality Assurance</h3>
+                <p>Proven focus on processing, cleaning, and verifying complex database arrays, safely deleting duplicates, and scoring beneficiary metrics across multi-party pipelines.</p>
+            </div>
+            <div class="benefit-card">
+                <h3 style="color: var(--primary);">3. Infrastructure & Platform Care</h3>
+                <p>Experienced in diagnosing data platform issues, managing data migrations, and syncing information flows across CRM setups and Referral Management Systems (RMS).</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- HUMANITARIAN & IM DATA GOVERNANCE -->
+    <section id="agency-edge">
+        <h2 class="section-title">Information Management Approach</h2>
+        <div class="grid-3">
+            <div class="benefit-card">
+                <h3>Strict Privacy Controls</h3>
+                <p>Enforcing rigorous data protection workflows to safely process, store, and transfer sensitive beneficiary identity info without breach risks.</p>
+            </div>
+            <div class="benefit-card">
+                <h3>Empowering Technical Capacity</h3>
+                <p>Translating complex database logic into clear, practical tool instructions to upgrade the field skills of team members and partner organizations.</p>
+            </div>
+            <div class="benefit-card">
+                <h3>Evidence-Based Aggregations</h3>
+                <p>Structuring high-contrast information summaries, dashboards, and analytical charts to empower fast, accurate field responses.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- SOFTWARE & TOOL MASTERY -->
+    <section id="skills" style="background: rgba(255,255,255,0.01);">
+        <h2 class="section-title">Technical Tool Matrix</h2>
+        <div class="grid-3">
+            <div class="skill-bar">
+                <div class="skill-info"><span class="skill-title">KoboToolbox (XLSForms, Logic & Constraints)</span><span class="skill-pct">96%</span></div>
+                <div class="progress"><div class="fill" style="width: 96%"></div></div>
+            </div>
+            <div class="skill-bar">
+                <div class="skill-info"><span class="skill-title">Advanced MS Excel (Data Cleaning & Auditing)</span><span class="skill-pct">95%</span></div>
+                <div class="progress"><div class="fill" style="width: 95%"></div></div>
+            </div>
+            <div class="skill-bar">
+                <div class="skill-info"><span class="skill-title">HTML5, CSS3 & GitHub Data Synchronization</span><span class="skill-pct">88%</span></div>
+                <div class="progress"><div class="fill" style="width: 88%"></div></div>
+            </div>
+            <div class="skill-bar">
+                <div class="skill-info"><span class="skill-title">Network Administration & End-User IT Support</span><span class="skill-pct">92%</span></div>
+                <div class="progress"><div class="fill" style="width: 92%"></div></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- PROFESSIONAL EXPERIENCE TIMELINE -->
+    <section id="experience">
+        <h2 class="section-title">Professional Journey</h2>
+        <div class="timeline">
+            <div class="timeline-item">
+                <h3>ICT Department Lead & Network Administrator</h3>
+                <div class="company">Elm High School | Hargeisa</div>
+                <div class="date">September 2018 - June 2025</div>
+                <ul>
+                    <li>Supervised institutional digital systems, ensuring database consistency, record deduplication, and integrity metrics for large student records.</li>
+                    <li>Designed, programmed, and validated user-input workflows, reducing information logging errors through logic filters and technical verification rules.</li>
+                    <li>Administered and troubleshooted complex localized server arrays and network infrastructure to maintain high uptime for internal data hubs.</li>
+                    <li>Designed instructional material and led continuous system optimization workshops to build technical data-entry compliance among administrative staff.</li>
+                </ul>
+            </div>
+            <div class="timeline-item">
+                <h3>Operations & Systems Support Specialist</h3>
+                <div class="company">Educational Institution | Hargeisa</div>
+                <div class="date">September 2021 - January 2023</div>
+                <ul>
+                    <li>Coordinated database migration, layout mapping, and alignment tasks between legacy environments and updated information setups.</li>
+                    <li>Produced regular data aggregates, custom tracking templates, and visual data summaries to aid management in allocating operational assets.</li>
+                    <li>Applied rigorous digital governance protocols, preventing unauthorized access risks to highly sensitive student and partner profiles.</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- ACADEMIC CREDENTIALS -->
+    <section id="education" style="background: rgba(255,255,255,0.01);">
+        <h2 class="section-title">Education & Credentials</h2>
+        <div class="grid-2">
+            <div class="card" style="border-right: 4px solid var(--primary);">
+                <h3>Bachelor of Business Information Technology (BBIT)</h3>
+                <p>Jomo Kenyatta University of Agriculture and Technology (JKUAT)</p>
+                <p style="color: var(--text-muted); font-size: 0.9rem; margin-top: 10px;">Deep focus on systems testing, database design, information infrastructure, and advanced logic planning.</p>
+            </div>
+            <div class="card" style="border-right: 4px solid var(--primary);">
+                <h3>Certificate in E-Commerce & Web Design</h3>
+                <p>Technical Training Institute</p>
+                <p style="color: var(--text-muted); font-size: 0.9rem; margin-top: 10px;">Specialized in building responsive code frameworks, interface optimization, and secure web environments.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- PORTFOLIO IM SHOWCASE -->
+    <section id="portfolio">
+        <h2 class="section-title">Information Systems Portfolio</h2>
+        
+        <div class="portfolio-filters">
+            <button class="filter-btn active" onclick="filterGallery('all')">All System Modules</button>
+            <button class="filter-btn" onclick="filterGallery('data-collection')">Data Collection Systems</button>
+            <button class="filter-btn" onclick="filterGallery('analytics')">Dashboards & Synchronization</button>
+        </div>
+
+        <div class="portfolio-grid">
+            <div class="project" data-category="data-collection">
+                <img src="calendar.jpg" alt="XLSForm Architecture">
+                <div class="project-content">
+                    <h3>KoboToolbox Form Formulations</h3>
+                    <p>Clean XLSForm scripts featuring nested skip patterns, custom field validation limits, and automated calculations to prevent mistakes during field work.</p>
+                    <div class="tag">Mobile Collection Ready</div>
+                </div>
+            </div>
+            <div class="project" data-category="data-collection">
+                <img src="billboard.jpg" alt="Data Quality Auditing Hub">
+                <div class="project-content">
+                    <h3>Dataset Cleaning & Deduplication Scripts</h3>
+                    <p>Custom data validation setups engineered to locate missing field entries, clear duplicate records, and check data across different source platforms.</p>
+                    <div class="tag">Quality Assurance Engine</div>
+                </div>
+            </div>
+            <div class="project" data-category="analytics">
+                <img src="logo-project.jpg" alt="Operational Metrics Board">
+                <div class="project-content">
+                    <h3>Programmatic Reporting Dashboards</h3>
+                    <p>Functional, clear data summaries that compress detailed spreadsheet data into high-contrast trends to assist with programmatic evaluations.</p>
+                    <div class="tag">Donor & Management Reporting</div>
+                </div>
+            </div>
+            <div class="project" data-category="analytics">
+                <img src="social-media.jpg" alt="System Sync Mapping">
+                <div class="project-content">
+                    <h3>CRM & RMS Synchronization Pipelines</h3>
+                    <p>Structural database layout maps built to secure safe data movement, updates, and indexing between active referral trackers and static storage hubs.</p>
+                    <div class="tag">Information Governance</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- IM FAQ PANEL -->
+    <section id="faq" style="background: rgba(255,255,255,0.01);">
+        <h2 class="section-title">Information Management Methodologies</h2>
+        <div class="faq-container">
+            <div class="faq-item">
+                <div class="faq-question" onclick="toggleFaq(this)">
+                    How do you address duplicate and conflicting data entries across referral platforms?
+                    <div class="faq-indicator">+</div>
+                </div>
+                <div class="faq-answer">
+                    I run exact cleaning routines by applying matching rules across key data vectors (e.g., specific ID indicators, phone records, and location parameters). Entries that conflict are isolated for secondary verification to protect data baseline accuracy.
+                </div>
+            </div>
+            <div class="faq-item">
+                <div class="faq-question" onclick="toggleFaq(this)">
+                    What is your approach to designing complex parameters inside KoboToolbox?
+                    <div class="faq-indicator">+</div>
+                </div>
+                <div class="faq-answer">
+                    I build forms directly within XLSForm frameworks to maintain complete control over code behaviors. I implement specific input restrictions and regex patterns to ensure data validation happens directly at the point of field collection.
+                </div>
+            </div>
+            <div class="faq-item">
+                <div class="faq-question" onclick="toggleFaq(this)">
+                    How do you maintain strict humanitarian data protection policies?
+                    <div class="faq-indicator">+</div>
+                </div>
+                <div class="faq-answer">
+                    I make sure data collection loops align with core information protection rules. This involves setting up role-based access parameters, encrypting exported datasets, and anonymizing identifiable metrics during analysis steps.
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- REFERENCES SECTION -->
+    <section id="references">
+        <h2 class="section-title">Professional Endorsements</h2>
+        <div class="grid-2" style="max-width: 800px; margin: 0 auto;">
+            <div class="ref-card">
+                <h4>Yusuf Lutta</h4>
+                <p>Principal, Elm High School</p>
+            </div>
+            <div class="ref-card">
+                <h4>Awale Adam</h4>
+                <p>Administrator, Elm High School</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- CONTACT SECTION -->
+    <section id="contact" style="background: radial-gradient(circle at bottom center, var(--primary-glow), transparent 60%);">
+        <h2 class="section-title">Connect / Request Evaluation</h2>
+        
+        <div class="contact-wrapper">
+            <div class="form-card">
+                <form action="#" method="POST" onsubmit="event.preventDefault(); alert('Inquiry logged successfully.');">
+                    <div class="form-group">
+                        <label for="name">Your Name / Department</label>
+                        <input type="text" id="name" class="form-control" placeholder="Information Management Manager" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="email">Official Email</label>
+                        <input type="email" id="email" class="form-control" placeholder="name@drc.ngo" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="message">Task Outline / Technical Requirement</label>
+                        <textarea id="message" class="form-control" placeholder="Provide details on project datasets, Kobo development needs, or system optimization tasks..." required></textarea>
+                    </div>
+                    <button type="submit" class="btn btn-primary" style="width: 100%; margin: 0; border: none; font-family: var(--font-display);">Initiate Systems Evaluation</button>
+                </form>
+            </div>
+
+            <div class="contact-details-side" style="padding-top: 15px;">
+                <p><span class="contact-label">Hotline:</span> +252 63 6710907</p>
+                <p><span class="contact-label">Direct Mail:</span> teacherfahadh@gmail.com</p>
+                <p><span class="contact-label">Base:</span> Hargeisa / Mogadishu Deployment</p>
+                <br>
+                <p style="color: var(--text-muted); font-size: 1rem; line-height: 1.8;">
+                    Ready to bring technical precision, structured database configurations, and clean programmatic data logic to your humanitarian operations team. Let's safeguard data quality together.
+                </p>
+                <a href="mailto:teacherfahadh@gmail.com" class="btn btn-outline" style="margin-left: 0; margin-top: 15px;">
+                    Direct IM Engagement
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+        &copy; 2026 Jamal Fahadh Mohamed. Structured for Technical Accuracy, Data Integrity, and Evidence-Based Operational Value.
+    </footer>
+
+    <!-- INTERACTIVE GALLERY SCRIPTS -->
+    <script>
+        // Portfolio Sorting Module
+        function filterGallery(category) {
+            const buttons = document.querySelectorAll('.filter-btn');
+            buttons.forEach(btn => btn.classList.remove('active'));
+            event.currentTarget.classList.add('active');
+
+            const projects = document.querySelectorAll('.project');
+            projects.forEach(project => {
+                if (category === 'all' || project.getAttribute('data-category') === category) {
+                    project.style.display = 'block';
+                } else {
+                    project.style.display = 'none';
+                }
+            });
+        }
+
+        // Accordion Component Module
+        function toggleFaq(element) {
+            const answer = element.nextElementSibling;
+            const indicator = element.querySelector('.faq-indicator');
+            
+            if (answer.style.maxHeight && answer.style.maxHeight !== '0px') {
+                answer.style.maxHeight = '0px';
+                answer.style.padding = '0px 30px';
+                indicator.textContent = '+';
+                element.parentElement.style.borderColor = 'var(--card-border)';
+            } else {
+                answer.style.maxHeight = answer.scrollHeight + 40 + 'px';
+                answer.style.padding = '20px 30px 30px 30px';
+                indicator.textContent = '−';
+                element.parentElement.style.borderColor = 'var(--primary)';
+            }
+        }
+    </script>
+</body>
+</html>
